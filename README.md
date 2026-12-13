@@ -14,7 +14,7 @@ pip install -e '.[hf]'
 pip install -e '.[dev]'
 ```
 
-After publishing, users can install with `pip install git+https://github.com/<OWNER>/dirs-training.git` (replace OWNER with the actual account).
+ `pip install git+https://github.com/companys1234/dirs-training.git` 
 
 ## Hugging Face example (experimental adapter)
 
@@ -81,8 +81,6 @@ The CSV columns are `step,depth,loss,seconds,tokens`. `Tracker` measures synchro
 ```bash
 pytest -q
 ```
-
-License: not yet selected. Repository owner should choose a license before public distribution. No claim of publication or peer review.
 
 ## Optional Pythia/WikiText-2 benchmark
 
