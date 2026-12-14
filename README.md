@@ -76,17 +76,4 @@ The CSV columns are `step,depth,loss,seconds,tokens`. `Tracker` measures synchro
 - Save full model and optimizer state plus controller state (`torch.save`); restore all three before resuming. Save RNG, sampler, scaler and scheduler states yourself. The tracker does not resume a clock across sessions. Call `advance` once per optimizer update, not per microbatch. Do not grow between accumulation microbatches.
 - Norm weight and schedule require tuning; rank suppression is a research hypothesis, not a causal guarantee. FHDU and adaptive layer freezing are intentionally excluded.
 
-## Development
-
-```bash
-pytest -q
-```
-
-## Optional Pythia/WikiText-2 benchmark
-
-```bash
-pip install -e '.[hf]'
-python examples/pythia_wikitext.py --device cuda --steps 600 --target 7.0
-```
-
 This script uses random initialization, paired training windows, fixed validation windows and held-out test loss. It uses FP32 AdamW, not the mixed-precision/8-bit optimizer of the earlier large-model experiments. The example target 7.0 is illustrative; preselect a reachable target from an independent pilot. GPU memory and runtime depend on model size. This example has been syntax-checked only; Hugging Face is not installed in the development environment.
